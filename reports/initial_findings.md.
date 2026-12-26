@@ -1,95 +1,52 @@
-# Initial Findings Report
+# Business Operations & Data Quality Analyzer
 
-## Project Overview
-This report summarizes an initial SQL analysis of 10 fictional work orders across Maintenance, Operations, and Quality departments.
+## 1. Executive Summary
 
-## Key Findings
-1. The dataset contains 10 work orders.
-2. Operations had the highest average actual work time at 6.67 hours, followed by Maintenance at 5.50 and Quality at 5.00 hours.
-3. Operations recorded 5 defects, while Maintenance and Quality recorded 3 each.
-4. Adjusted for work-order volume, Operations averaged 1.67 defects per work order, Quality 1.00, and Maintenance 0.75.
+This project uses SQL to analyze 10 fictional work orders across Maintenance, Operations, and Quality. The objectives are to evaluate operational performance, identify data-quality issues, and demonstrate validation testing.
 
-## Recommendations
-- Review the causes of defects in Operations and identify recurring issues.
-- Compare planned and actual hours to investigate potential scheduling or process inefficiencies.
-- Collect additional work-order data before drawing firm conclusions about department performance.
+Operations had the highest average actual hours, defects per work order, and percentage labor-hours overrun in this sample.
 
-## Limitations
-This analysis uses only 10 fictional records. Defects per work order is a frequency measure, not a percentage of defective work orders. Findings are illustrative and do not represent actual company performance.
+## 2. Dataset and Objectives
 
-## Tools
-SQL, DataCamp DataLab, GitHub
+The dataset contains 10 fictional work orders with seven fields: work_order_id, department, planned_hours, actual_hours, cost, status, and defects.
 
-## Labor-Hours Variance Analysis
+Objectives:
+- Compare planned and actual labor hours.
+- Measure defect frequency by department.
+- Check for duplicate IDs, missing values, and negative numerical values.
+- Verify that validation queries detect intentionally introduced errors.
 
-Operations exceeded planned labor hours by 7 hours (53.85%), followed by Quality at 3 hours (25.00%) and Maintenance at 4 hours (22.22%).
+## 3. Operational Performance Results
 
-Operations had the largest percentage overrun in this fictional sample.
+| Department | Work Orders | Avg. Actual Hours | Total Defects | Defects per Order | Planned Hours | Actual Hours | Hours Variance | Variance % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Operations | 3 | 6.67 | 5 | 1.67 | 13 | 20 | +7 | 53.85% |
+| Quality | 3 | 5.00 | 3 | 1.00 | 12 | 15 | +3 | 25.00% |
+| Maintenance | 4 | 5.50 | 3 | 0.75 | 18 | 22 | +4 | 22.22% |
 
-Recommendation: Investigate the causes of labor-hour overruns, including work complexity, scheduling accuracy, and rework. Collect additional data before drawing firm conclusions.
+Operations had the largest percentage labor-hours overrun and highest defects per work order. Defects per work order measures frequency, not the percentage of defective orders.
 
-## Data Quality Validation
+## 4. Data Quality Test Results
 
-Test 1: Duplicate ID check
-- Expected: No duplicate work-order IDs.
-- Actual: Zero duplicate IDs.
-- Result: PASS.
+| Test ID | Validation | Expected Result | Reported Actual Result | Status |
+| TC-01 | Duplicate work-order IDs | Zero duplicates | Zero rows | PASS |
+| TC-02 | Introduce duplicate ID 1002 | ID 1002 appears twice | Occurrence count 2 | PASS |
+| TC-03 | Required-field NULL check | Zero matching records | Zero rows | PASS |
+| TC-04 | Introduce NULL department for ID 1011 | Record 1011 detected | NULL department returned | PASS |
+| TC-05 | Negative numerical value check | Zero matching records | Zero rows | PASS |
+| TC-06 | Introduce -5 actual hours for ID 1012 | Record 1012 detected | -5 actual hours returned | PASS |
 
-Test 2: Intentional duplicate detection
-- Test input: Additional occurrence of work-order ID 1002.
-- Expected: ID 1002 appears twice.
-- Actual: ID 1002 returned with occurrence count 2.
-- Result: PASS.
+The intentionally invalid records were introduced using temporary SQL common table expressions (CTEs), leaving the original dataset unchanged. PASS statuses reflect the results recorded during DataLab testing.
 
-Conclusion: The SQL duplicate-detection logic correctly identified a known duplicate without modifying the original dataset.
+## 5. Recommendations
 
-## Missing-Value Validation
+1. Investigate labor-hours overruns in Operations, including planning assumptions, work complexity, and potential rework.
+2. Review defect categories and contributing causes before selecting corrective actions.
+3. Establish routine validation checks for duplicate identifiers, required fields, and invalid numerical values.
+4. Collect additional work orders over multiple reporting periods before drawing operational conclusions.
 
-Test 3: Original dataset NULL check
-- Expected: Zero records with NULL required fields.
-- Actual: Zero records returned.
-- Result: PASS.
+## 6. Limitations and Future Improvements
 
-Test 4: Intentional missing department
-- Test input: Work-order ID 1011 with NULL department.
-- Expected: Record 1011 identified.
-- Actual: Record 1011 returned with NULL department.
-- Result: PASS.
+This project uses only 10 fictional records and does not represent actual company performance. The validation checks cover selected conditions, not all possible data-quality issues. Future improvements could include checks for blank text fields, invalid status values, a larger dataset, and automated reporting.
 
-Conclusion: The SQL checks successfully identified missing information without modifying the original dataset.
-
-## Invalid-Value Validation
-
-Test 5: Negative numerical value check
-- Expected: Zero records with negative planned hours, actual hours, costs, or defects.
-- Actual: Zero records returned.
-- Result: PASS.
-
-Test 6: Intentional negative labor-hours test
-- Test input: Work-order ID 1012 with -5 actual hours.
-- Expected: Record 1012 identified.
-- Actual: Record 1012 returned with -5 actual hours.
-- Result: PASS.
-
-Conclusion: The SQL validation checks detected intentionally invalid numerical data without modifying the original dataset.
-
-## Final Analysis Summary
-
-### Executive Summary
-This project analyzed 10 fictional work orders across three departments using SQL. The analysis evaluated labor-hour performance, defect frequency, and data integrity.
-
-### Key Findings
-1. Operations recorded the highest average actual hours per work order at 6.67 hours.
-2. Operations had the highest defect frequency at 1.67 defects per work order.
-3. Operations exceeded planned labor hours by 7 hours, representing a 53.85% overrun.
-4. The original dataset returned no duplicate work-order IDs, SQL NULL values in required fields, or negative numerical values.
-5. Intentional duplicate, missing-value, and negative-hour test cases demonstrated that the validation queries could detect known issues.
-
-### Recommendations
-1. Investigate potential causes of labor-hour overruns in Operations, including planning assumptions, work complexity, and rework.
-2. Review defect categories and contributing factors before determining corrective actions.
-3. Establish routine data-quality checks for duplicate identifiers, missing required fields, and invalid numerical values.
-4. Expand the dataset to include more work orders and reporting periods before making operational decisions.
-
-### Limitations
-All data is fictional and consists of only 10 work orders. Findings demonstrate analytical methods rather than actual organizational performance. Validation results apply only to the specific rules tested.
+Tools: SQL, DataCamp DataLab, GitHub.
