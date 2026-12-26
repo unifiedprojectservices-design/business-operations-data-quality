@@ -47,3 +47,27 @@ The SQL file uses `work_orders` as a database table name for future PostgreSQL u
 ## Limitations and Future Development
 
 The dataset is fictional and small. The findings demonstrate analytical techniques, not actual business performance. Planned improvements include a larger dataset, Python automation, and data visualization.
+
+## Author
+
+Gary Tipton
+
+## Portfolio Focus
+
+- SQL Data Analysis
+- Quality Assurance and Data Validation
+- Business Operations Analysis
+- Labor-Hours Variance Analysis
+
+## Project Files
+
+- data/work_orders.csv
+- [ql/work_order_analysis.sql
+- sql/work_order_analysis_datalab.sql
+- reports/initial_findings.md
+
+## Testing Environment
+
+DataCamp DataLab, using a fictional CSV dataset.
+
+The project includes 11 SQL queries covering operational analysis, duplicate detection, missing-value checks, and invalid numerical values.
