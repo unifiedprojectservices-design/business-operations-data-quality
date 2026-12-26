@@ -19,3 +19,11 @@ This analysis uses only 10 fictional records. Defects per work order is a freque
 
 ## Tools
 SQL, DataCamp DataLab, GitHub
+
+## Labor-Hours Variance Analysis
+
+Operations exceeded planned labor hours by 7 hours (53.85%), followed by Quality at 3 hours (25.00%) and Maintenance at 4 hours (22.22%).
+
+Operations had the largest percentage overrun in this fictional sample.
+
+Recommendation: Investigate the causes of labor-hour overruns, including work complexity, scheduling accuracy, and rework. Collect additional data before drawing firm conclusions.
