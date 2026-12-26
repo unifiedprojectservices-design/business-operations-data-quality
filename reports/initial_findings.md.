@@ -42,3 +42,18 @@ Test 2: Intentional duplicate detection
 - Result: PASS.
 
 Conclusion: The SQL duplicate-detection logic correctly identified a known duplicate without modifying the original dataset.
+
+## Missing-Value Validation
+
+Test 3: Original dataset NULL check
+- Expected: Zero records with NULL required fields.
+- Actual: Zero records returned.
+- Result: PASS.
+
+Test 4: Intentional missing department
+- Test input: Work-order ID 1011 with NULL department.
+- Expected: Record 1011 identified.
+- Actual: Record 1011 returned with NULL department.
+- Result: PASS.
+
+Conclusion: The SQL checks successfully identified missing information without modifying the original dataset.
