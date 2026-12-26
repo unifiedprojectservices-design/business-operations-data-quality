@@ -27,3 +27,18 @@ Operations exceeded planned labor hours by 7 hours (53.85%), followed by Quality
 Operations had the largest percentage overrun in this fictional sample.
 
 Recommendation: Investigate the causes of labor-hour overruns, including work complexity, scheduling accuracy, and rework. Collect additional data before drawing firm conclusions.
+
+## Data Quality Validation
+
+Test 1: Duplicate ID check
+- Expected: No duplicate work-order IDs.
+- Actual: Zero duplicate IDs.
+- Result: PASS.
+
+Test 2: Intentional duplicate detection
+- Test input: Additional occurrence of work-order ID 1002.
+- Expected: ID 1002 appears twice.
+- Actual: ID 1002 returned with occurrence count 2.
+- Result: PASS.
+
+Conclusion: The SQL duplicate-detection logic correctly identified a known duplicate without modifying the original dataset.
