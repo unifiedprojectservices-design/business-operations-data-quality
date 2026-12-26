@@ -62,3 +62,27 @@ SELECT work_order_id,
 FROM test_data
 GROUP BY work_order_id
 HAVING COUNT(*) > 1;
+
+-- Query 8: Check for missing required values
+SELECT *
+FROM work_orders
+WHERE work_order_id IS NULL
+   OR department IS NULL
+   OR planned_hours IS NULL
+   OR actual_hours IS NULL
+   OR cost IS NULL
+   OR status IS NULL
+   OR defects IS NULL;
+
+-- Query 9: Verify missing department detection
+-- Expected: work_order_id 1011, department NULL
+WITH test_data AS (
+    SELECT work_order_id, department
+    FROM work_orders
+    UNION ALL
+    SELECT 1011 AS work_order_id,
+           NULL AS department
+)
+SELECT work_order_id, department
+FROM test_data
+WHERE department IS NULL;
