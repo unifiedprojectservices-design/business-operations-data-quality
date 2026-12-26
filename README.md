@@ -36,12 +36,13 @@ This project combines SQL analysis with quality assurance, work measurement, and
 ## How to Run
 
 1. Download `data/work_orders.csv` from this repository.
-2. Open DataCamp DataLab and create a SQL workbook.
-3. Upload `work_orders.csv`.
-4. Copy a query from `sql/work_order_analysis.sql`.
-5. In DataLab, replace `FROM work_orders` with `FROM 'work_orders.csv'` wherever it refers to the original dataset.
-6. Run each query and compare the results with the findings report.
+2. Open DataCamp DataLab and create a SQL-only workbook.
+3. Upload `work_orders.csv` to the workbook.
+4. Open `sql/work_order_analysis_datalab.sql` and copy each query into a DataLab SQL cell.
+5. Run the queries individually.
+6. Compare the results with `reports/initial_findings.md`.
 
+The separate `sql/work_order_analysis.sql` file uses the `work_orders` table name for future PostgreSQL use. The DataLab version queries the CSV file directly.
 The SQL file uses `work_orders` as a database table name for future PostgreSQL use. DataLab can query the uploaded CSV directly.
 
 ## Limitations and Future Development
