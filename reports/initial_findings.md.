@@ -72,3 +72,24 @@ Test 6: Intentional negative labor-hours test
 - Result: PASS.
 
 Conclusion: The SQL validation checks detected intentionally invalid numerical data without modifying the original dataset.
+
+## Final Analysis Summary
+
+### Executive Summary
+This project analyzed 10 fictional work orders across three departments using SQL. The analysis evaluated labor-hour performance, defect frequency, and data integrity.
+
+### Key Findings
+1. Operations recorded the highest average actual hours per work order at 6.67 hours.
+2. Operations had the highest defect frequency at 1.67 defects per work order.
+3. Operations exceeded planned labor hours by 7 hours, representing a 53.85% overrun.
+4. The original dataset returned no duplicate work-order IDs, SQL NULL values in required fields, or negative numerical values.
+5. Intentional duplicate, missing-value, and negative-hour test cases demonstrated that the validation queries could detect known issues.
+
+### Recommendations
+1. Investigate potential causes of labor-hour overruns in Operations, including planning assumptions, work complexity, and rework.
+2. Review defect categories and contributing factors before determining corrective actions.
+3. Establish routine data-quality checks for duplicate identifiers, missing required fields, and invalid numerical values.
+4. Expand the dataset to include more work orders and reporting periods before making operational decisions.
+
+### Limitations
+All data is fictional and consists of only 10 work orders. Findings demonstrate analytical methods rather than actual organizational performance. Validation results apply only to the specific rules tested.
