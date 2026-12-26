@@ -28,3 +28,16 @@ SELECT department,
 FROM work_orders
 GROUP BY department
 ORDER BY defects_per_work_order DESC;
+
+-- Query 5: Analyze planned vs. actual labor hours by department
+SELECT department,
+       SUM(planned_hours) AS total_planned_hours,
+       SUM(actual_hours) AS total_actual_hours,
+       SUM(actual_hours) - SUM(planned_hours) AS hours_variance,
+       ROUND(
+           (SUM(actual_hours) - SUM(planned_hours))
+           * 100.0 / NULLIF(SUM(planned_hours), 0), 2
+       ) AS variance_percent
+FROM work_orders
+GROUP BY department
+ORDER BY variance_percent DESC;
