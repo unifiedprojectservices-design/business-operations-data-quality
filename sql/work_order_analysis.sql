@@ -41,3 +41,24 @@ SELECT department,
 FROM work_orders
 GROUP BY department
 ORDER BY variance_percent DESC;
+
+-- Query 6: Check original data for duplicate work-order IDs
+SELECT work_order_id,
+       COUNT(*) AS occurrence_count
+FROM work_orders
+GROUP BY work_order_id
+HAVING COUNT(*) > 1;
+
+-- Query 7: Verify duplicate detection with an intentional duplicate
+-- Expected result: work_order_id 1002, occurrence_count 2
+WITH test_data AS (
+    SELECT work_order_id
+    FROM work_orders
+    UNION ALL
+    SELECT 1002 AS work_order_id
+)
+SELECT work_order_id,
+       COUNT(*) AS occurrence_count
+FROM test_data
+GROUP BY work_order_id
+HAVING COUNT(*) > 1;
