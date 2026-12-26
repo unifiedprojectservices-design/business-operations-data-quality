@@ -1,0 +1,21 @@
+# Initial Findings Report
+
+## Project Overview
+This report summarizes an initial SQL analysis of 10 fictional work orders across Maintenance, Operations, and Quality departments.
+
+## Key Findings
+1. The dataset contains 10 work orders.
+2. Operations had the highest average actual work time at 6.67 hours, followed by Maintenance at 5.50 and Quality at 5.00 hours.
+3. Operations recorded 5 defects, while Maintenance and Quality recorded 3 each.
+4. Adjusted for work-order volume, Operations averaged 1.67 defects per work order, Quality 1.00, and Maintenance 0.75.
+
+## Recommendations
+- Review the causes of defects in Operations and identify recurring issues.
+- Compare planned and actual hours to investigate potential scheduling or process inefficiencies.
+- Collect additional work-order data before drawing firm conclusions about department performance.
+
+## Limitations
+This analysis uses only 10 fictional records. Defects per work order is a frequency measure, not a percentage of defective work orders. Findings are illustrative and do not represent actual company performance.
+
+## Tools
+SQL, DataCamp DataLab, GitHub
