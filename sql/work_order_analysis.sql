@@ -86,3 +86,26 @@ WITH test_data AS (
 SELECT work_order_id, department
 FROM test_data
 WHERE department IS NULL;
+
+-- Query 10: Detect invalid negative numerical values
+SELECT *
+FROM work_orders
+WHERE planned_hours < 0
+   OR actual_hours < 0
+   OR cost < 0
+   OR defects < 0;
+
+-- Query 11: Verify detection of negative labor hours
+-- Expected result: work_order_id 1012, actual_hours -5
+WITH test_data AS (
+    SELECT work_order_id, actual_hours
+    FROM work_orders
+
+    UNION ALL
+
+    SELECT 1012 AS work_order_id,
+           -5 AS actual_hours
+)
+SELECT work_order_id, actual_hours
+FROM test_data
+WHERE actual_hours < 0;
