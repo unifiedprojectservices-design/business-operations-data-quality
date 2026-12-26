@@ -1,0 +1,11 @@
+work_order_id,department,planned_hours,actual_hours,cost,status,defects
+1001,Maintenance,4,6,350,Completed,1
+1002,Operations,3,3,200,Completed,0
+1003,Quality,5,7,450,Completed,2
+1004,Maintenance,6,5,300,Completed,0
+1005,Operations,4,8,600,Completed,3
+1006,Quality,3,4,250,Completed,1
+1007,Maintenance,5,5,400,Completed,0
+1008,Operations,6,9,700,Completed,2
+1009,Quality,4,4,320,Completed,0
+1010,Maintenance,3,6,480,Completed,2   
