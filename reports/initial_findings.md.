@@ -57,3 +57,18 @@ Test 4: Intentional missing department
 - Result: PASS.
 
 Conclusion: The SQL checks successfully identified missing information without modifying the original dataset.
+
+## Invalid-Value Validation
+
+Test 5: Negative numerical value check
+- Expected: Zero records with negative planned hours, actual hours, costs, or defects.
+- Actual: Zero records returned.
+- Result: PASS.
+
+Test 6: Intentional negative labor-hours test
+- Test input: Work-order ID 1012 with -5 actual hours.
+- Expected: Record 1012 identified.
+- Actual: Record 1012 returned with -5 actual hours.
+- Result: PASS.
+
+Conclusion: The SQL validation checks detected intentionally invalid numerical data without modifying the original dataset.
