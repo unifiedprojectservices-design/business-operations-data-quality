@@ -15,3 +15,16 @@ SELECT department,
 FROM work_orders
 GROUP BY department
 ORDER BY total_defects DESC;
+
+-- Query 4: Calculate defects per work order by department
+-- Adjusts total defects for the number of work orders
+
+SELECT department,
+       COUNT(*) AS total_work_orders,
+       SUM(defects) AS total_defects,
+       ROUND(
+           SUM(defects) * 1.0 / COUNT(*), 2
+       ) AS defects_per_work_order
+FROM work_orders
+GROUP BY department
+ORDER BY defects_per_work_order DESC;
